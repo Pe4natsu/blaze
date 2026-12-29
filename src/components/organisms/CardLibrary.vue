@@ -5,6 +5,7 @@ import BasePanel from '@/components/atoms/BasePanel.vue'
 import CardButton from '@/components/molecules/CardButton.vue'
 import { useCardStore } from '@/stores/cards'
 import { useMatchStore } from '@/stores/match'
+import { prepareDrag } from '@/utils/drag'
 
 const cardStore = useCardStore()
 const matchStore = useMatchStore()
@@ -19,9 +20,8 @@ function handleSelect(cardId: string) {
 }
 
 function handleDragStart(event: DragEvent, cardId: string) {
-  // Firefox only starts a drag when it carries data.
-  event.dataTransfer?.setData('text/plain', cardId)
-  matchStore.selection = { type: 'library', cardId }
+  prepareDrag(event, cardId)
+  matchStore.selection = { type: 'library', cardId, isDragged: true }
 }
 </script>
 

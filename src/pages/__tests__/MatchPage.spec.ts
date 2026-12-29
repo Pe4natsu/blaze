@@ -66,6 +66,20 @@ test('removes a card dragged outside the table, but not one dropped elsewhere on
   expect(card.getAttribute('aria-label')).toBe('Attaque Rouge, place 3 : Buteur')
 
   await fireEvent.dragStart(card)
+  await fireEvent.dragOver(library)
+  expect(screen.queryByText('Retirer')).not.toBeNull()
   await fireEvent.drop(library)
+  expect(screen.queryByText('Retirer')).toBeNull()
   expect(card.getAttribute('aria-label')).toBe('Attaque Rouge, place 3 : vide')
+})
+
+test('drops a card on a bar without aiming at a spot', async () => {
+  render(MatchPage, { global: { plugins: [createPinia(), router] } })
+  const library = screen.getByRole('region', { name: 'Bibliothèque de cartes' })
+  const bar = screen.getByRole('group', { name: 'Attaque Rouge' })
+
+  await fireEvent.dragStart(within(library).getByRole('button', { name: /Buteur/ }))
+  // jsdom has no DragEvent, and its fallback carries no pointer position.
+  await fireEvent(bar, new MouseEvent('drop', { bubbles: true, clientY: 0 }))
+  expect(within(bar).queryByRole('button', { name: /Buteur/ })).not.toBeNull()
 })

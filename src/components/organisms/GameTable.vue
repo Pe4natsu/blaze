@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { useEventListener } from '@vueuse/core'
-import { computed, useTemplateRef } from 'vue'
+import { computed } from 'vue'
 
 import TableSlot from '@/components/molecules/TableSlot.vue'
+import DragPreview from '@/components/organisms/DragPreview.vue'
+import { useTableDrag } from '@/composables/useTableDrag'
 import { useCardStore } from '@/stores/cards'
 import { useMatchStore } from '@/stores/match'
-import type { Placement, Position } from '@/types/game'
+import type { BarId, Placement, PlayerId, Position } from '@/types/game'
 import { BAR_NAMES, BAR_SLOTS, PLAYER_NAMES, TABLE_BARS } from '@/utils/table'
 
 const cardStore = useCardStore()
 const matchStore = useMatchStore()
-const tableElement = useTemplateRef<HTMLElement>('table')
+const { action, draggedPlacementId } = useTableDrag()
 
 const bars = computed(() =>
   TABLE_BARS.map(({ player, bar }) => ({
@@ -20,6 +21,13 @@ const bars = computed(() =>
   })),
 )
 
+function isOver(player: PlayerId, bar: BarId, slot?: number): boolean {
+  if (action.value?.type !== 'place') return false
+  const { position } = action.value
+  if (position.player !== player || position.bar !== bar) return false
+  return slot === undefined || position.slot === slot
+}
+
 function createSlot(position: Position) {
   const placement = matchStore.getPlacementAt(position)
   return {
@@ -28,6 +36,7 @@ function createSlot(position: Position) {
     card: placement && cardStore.cardsById.get(placement.cardId),
     isDroppable: matchStore.canDropAt(position),
     isSelected: placement !== undefined && matchStore.selectedPlacement?.id === placement.id,
+    isDragged: placement !== undefined && draggedPlacementId.value === placement.id,
     isActivated: placement?.isActivated ?? false,
   }
 }
@@ -39,37 +48,20 @@ function handleSelect(placement: Placement | undefined) {
 }
 
 function handleGrab(placement: Placement | undefined) {
-  if (placement) matchStore.selection = { type: 'move', placementId: placement.id }
-}
-
-/** The dragged card, when it is over the page outside the table and may be removed. */
-function getRemovablePlacement(event: DragEvent): Placement | undefined {
-  const { selection, selectedPlacement } = matchStore
-  if (selection?.type !== 'move' || !selectedPlacement) return undefined
-  if (tableElement.value?.contains(event.target as Node)) return undefined
-  return matchStore.canRemove(selectedPlacement) ? selectedPlacement : undefined
-}
-
-useEventListener(document, 'dragover', (event) => {
-  if (getRemovablePlacement(event)) event.preventDefault()
-})
-
-useEventListener(document, 'drop', (event) => {
-  const placement = getRemovablePlacement(event)
   if (!placement) return
-  event.preventDefault()
-  matchStore.removePlacement(placement.id)
-})
+  matchStore.selection = { type: 'move', placementId: placement.id, isDragged: true }
+}
 </script>
 
 <template>
-  <section ref="table" class="table" aria-label="Table">
+  <section class="table" data-table aria-label="Table">
     <div class="bars">
       <div
-        v-for="{ player, bar, slots } in bars"
+        v-for="({ player, bar, slots }, index) in bars"
         :key="`${player}-${bar}`"
         class="bar"
-        :class="player"
+        :class="[player, { 'is-over': isOver(player, bar) }]"
+        :data-bar="index"
         role="group"
         :aria-label="`${BAR_NAMES[bar]} ${PLAYER_NAMES[player]}`"
       >
@@ -82,6 +74,8 @@ useEventListener(document, 'drop', (event) => {
             :card="slot.card"
             :is-droppable="slot.isDroppable"
             :is-selected="slot.isSelected"
+            :is-dragged="slot.isDragged"
+            :is-over="isOver(player, bar, slot.position.slot)"
             :is-activated="slot.isActivated"
             @select="handleSelect(slot.placement)"
             @drop="matchStore.dropAt(slot.position)"
@@ -91,6 +85,7 @@ useEventListener(document, 'drop', (event) => {
         </ul>
       </div>
     </div>
+    <DragPreview :action="action?.type" />
   </section>
 </template>
 
@@ -141,6 +136,16 @@ h3 {
   background:
     linear-gradient(90deg, #6d7674, #eef1f0 45%, #8b9492) center / 9px 100% no-repeat,
     var(--color-field);
+}
+
+.is-over .rod {
+  background:
+    linear-gradient(90deg, #6d7674, #eef1f0 45%, #8b9492) center / 9px 100% no-repeat,
+    color-mix(in srgb, var(--color-highlight) 35%, var(--color-field));
+}
+
+.bar.is-over h3 {
+  border-bottom-color: var(--color-highlight);
 }
 
 /* Halfway line, drawn between the two midfield bars. */

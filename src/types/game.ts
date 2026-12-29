@@ -42,6 +42,6 @@ export interface MatchState {
 }
 
 export type Selection =
-  | { type: 'library'; cardId: string }
+  | { type: 'library'; cardId: string; isDragged?: boolean }
   | { type: 'inspect'; placementId: string }
-  | { type: 'move'; placementId: string }
+  | { type: 'move'; placementId: string; isDragged?: boolean }

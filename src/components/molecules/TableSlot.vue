@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import CardFace from '@/components/atoms/CardFace.vue'
 import type { Card, Position } from '@/types/game'
+import { prepareDrag } from '@/utils/drag'
 import { BAR_NAMES, PLAYER_NAMES } from '@/utils/table'
 
 interface Props {
@@ -10,6 +11,9 @@ interface Props {
   card?: Card
   isDroppable: boolean
   isSelected: boolean
+  isDragged: boolean
+  /** The dragged card would land here. */
+  isOver: boolean
   isActivated: boolean
 }
 
@@ -30,13 +34,8 @@ function handleClick() {
 }
 
 function handleDragStart(event: DragEvent) {
-  // Firefox only starts a drag when it carries data.
-  event.dataTransfer?.setData('text/plain', label.value)
+  prepareDrag(event, label.value)
   emit('grab')
-}
-
-function handleDragOver(event: DragEvent) {
-  if (props.isDroppable) event.preventDefault()
 }
 </script>
 
@@ -48,7 +47,9 @@ function handleDragOver(event: DragEvent) {
         card ? 'token' : 'spot',
         {
           'is-droppable': isDroppable,
+          'is-over': isOver,
           'is-selected': isSelected,
+          'is-dragged': isDragged,
         },
       ]"
       :aria-label="label"
@@ -57,12 +58,11 @@ function handleDragOver(event: DragEvent) {
       :draggable="card !== undefined"
       @click="handleClick"
       @dragstart="handleDragStart"
-      @dragover="handleDragOver"
-      @drop.prevent="emit('drop')"
       @dragend="emit('release')"
     >
       <CardFace
         v-if="card"
+        :key="card.id"
         class="face"
         :card="card"
         :player="position.player"
@@ -105,6 +105,21 @@ function handleDragOver(event: DragEvent) {
   cursor: pointer;
 }
 
+.spot,
+.token {
+  transition:
+    scale 0.12s ease-out,
+    translate 0.12s ease-out,
+    opacity 0.12s ease-out;
+}
+
+.spot.is-over {
+  border-style: solid;
+  background: var(--color-highlight);
+  box-shadow: 0 0 0 4px rgb(255 210 63 / 50%);
+  scale: 1.08 1.2;
+}
+
 .token {
   width: min(100%, 5.6rem);
   height: 100%;
@@ -116,9 +131,14 @@ function handleDragOver(event: DragEvent) {
   cursor: grab;
 }
 
+.token:hover {
+  translate: 0 -2px;
+}
+
 .face {
   height: 100%;
   aspect-ratio: auto;
+  animation: land 0.2s ease-out;
 }
 
 .token.is-droppable {
@@ -130,5 +150,35 @@ function handleDragOver(event: DragEvent) {
   box-shadow: 0 0 0 2px #fff;
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+.token.is-over {
+  outline: 5px solid var(--color-highlight);
+  outline-offset: 0;
+}
+
+.token.is-dragged {
+  box-shadow: none;
+  outline: 2px dashed var(--color-ink);
+  outline-offset: -2px;
+  opacity: 0.35;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot,
+  .token {
+    transition: none;
+  }
+
+  .face {
+    animation: none;
+  }
 }
 </style>

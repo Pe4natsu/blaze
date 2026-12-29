@@ -35,6 +35,11 @@ defineProps<Props>()
 
 .card[draggable='true'] {
   cursor: grab;
+  transition: translate 0.15s ease-out;
+}
+
+.card[draggable='true']:hover {
+  translate: 0 -3px;
 }
 
 .card:hover {
