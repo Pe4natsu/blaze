@@ -25,11 +25,11 @@ onKeyStroke('Escape', () => {
     <GameTable />
     <template #side>
       <SelectionPanel />
+      <DicePanel />
       <template v-if="matchStore.match.phase === 'setup'">
         <TeamsPanel />
         <CardLibrary />
       </template>
-      <DicePanel v-else />
     </template>
   </SidebarLayout>
 </template>

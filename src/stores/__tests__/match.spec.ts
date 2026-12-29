@@ -86,6 +86,23 @@ describe('placing teams', () => {
     expect(spots).toContain('goal-0')
     expect(matchStore.getPlacementAt(at('red', 'midfield', 4))?.cardId).toBe(CARD_B)
   })
+
+  it('fills the goal with the goalkeeper card and never uses it elsewhere', () => {
+    const matchStore = useMatchStore()
+    for (let attempt = 0; attempt < 20; attempt++) {
+      matchStore.clearTeam('red')
+      matchStore.fillTeam('red')
+      const keepers = matchStore.getTeam('red').filter((p) => p.cardId === CARD_A)
+      expect(keepers.map((p) => p.bar)).toEqual(['goal'])
+    }
+  })
+
+  it('still fills the goal when there is no goalkeeper card', () => {
+    const matchStore = useMatchStore()
+    useCardStore().deleteCard(CARD_A)
+    matchStore.fillTeam('red')
+    expect(matchStore.getPlacementAt(at('red', 'goal'))).toBeDefined()
+  })
 })
 
 describe('playing', () => {

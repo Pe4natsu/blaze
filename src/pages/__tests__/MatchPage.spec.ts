@@ -42,3 +42,12 @@ test('plays a turn: place teams, roll, activate a card and score', async () => {
   await user.click(screen.getByRole('button', { name: 'Fin du tour' }))
   screen.getByText('Tour 2 : à Bleu de jouer')
 })
+
+test('rolls the dice before the match has started', async () => {
+  const user = userEvent.setup()
+  render(MatchPage, { global: { plugins: [createPinia(), router] } })
+
+  vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  await user.click(screen.getByRole('button', { name: 'Lancer les dés' }))
+  expect(screen.queryByText('Total 12')).not.toBeNull()
+})

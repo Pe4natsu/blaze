@@ -4,7 +4,7 @@ import type { Card } from '@/types/game'
 export const SAMPLE_CARDS: Card[] = [
   {
     id: 'sample-wall',
-    name: 'Le Mur',
+    name: 'Gardien',
     effect: '',
     description: '',
   },

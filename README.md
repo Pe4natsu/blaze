@@ -40,6 +40,8 @@ Set these once in the GitHub repository settings:
 
 The app never applies effects or compares the dice with the cards: players decide what happens and
 move cards, activate them or change the score by hand.
+The dice can be rolled at any time, even before the match starts.
+Filling a team at random puts the card named "Gardien" in goal and never on another bar.
 Cards and the current match are saved in the browser.
 
 ## Card file format
