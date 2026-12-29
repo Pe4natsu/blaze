@@ -1,17 +1,18 @@
 import type { Card } from '@/types/game'
 
 import { isGoalkeeperCard } from './formation'
-import { GOALKEEPER_POSE, OUTFIELD_POSES, type Point, type Pose, type PoseName } from './poses'
+import { GOALKEEPER_POSE, OUTFIELD_POSES, PASSING_POSE, type Point, type Pose } from './poses'
 
 /** Poses chosen for the sample cards. Other cards get one from their id. */
-const SAMPLE_POSES: Record<string, PoseName> = {
-  'sample-sweeper': 'heading',
-  'sample-bruiser': 'sliding',
-  'sample-playmaker': 'waiting',
-  'sample-engine': 'sprinting',
-  'sample-winger': 'dribbling',
-  'sample-striker': 'shooting',
-  'sample-captain': 'celebrating',
+const SAMPLE_POSES: Record<string, Pose> = {
+  'sample-sweeper': OUTFIELD_POSES.heading,
+  'sample-defender': OUTFIELD_POSES.sliding,
+  'sample-playmaker': OUTFIELD_POSES.waiting,
+  'sample-midfielder': PASSING_POSE,
+  'sample-winger': OUTFIELD_POSES.dribbling,
+  'sample-striker': OUTFIELD_POSES.shooting,
+  'sample-attacker': OUTFIELD_POSES.sprinting,
+  'sample-captain': OUTFIELD_POSES.celebrating,
 }
 
 /** A segment with rounded ends that narrows from one radius to the other. */
@@ -50,12 +51,11 @@ function drawPose({ head, chest, hip, arms, legs, ball }: Pose): string {
 }
 
 const GOALKEEPER_PATH = drawPose(GOALKEEPER_POSE)
-const POSE_NAMES = Object.keys(OUTFIELD_POSES) as PoseName[]
+const POSES = Object.values<Pose>(OUTFIELD_POSES)
 
 /** SVG path of the card's player. The pose depends on the id, so a card always looks the same. */
 export function getSilhouettePath(card: Card): string {
   if (isGoalkeeperCard(card)) return GOALKEEPER_PATH
   const hash = [...card.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 0)
-  const pose = SAMPLE_POSES[card.id] ?? POSE_NAMES[hash % POSE_NAMES.length]!
-  return drawPose(OUTFIELD_POSES[pose])
+  return drawPose(SAMPLE_POSES[card.id] ?? POSES[hash % POSES.length]!)
 }

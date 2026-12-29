@@ -15,8 +15,8 @@ export const SAMPLE_CARDS: Card[] = [
     description: '',
   },
   {
-    id: 'sample-bruiser',
-    name: 'Le Dur',
+    id: 'sample-defender',
+    name: 'Défenseur',
     effect: '',
     description: '',
   },
@@ -27,8 +27,8 @@ export const SAMPLE_CARDS: Card[] = [
     description: '',
   },
   {
-    id: 'sample-engine',
-    name: 'Le Moteur',
+    id: 'sample-midfielder',
+    name: 'Milieu',
     effect: '',
     description: '',
   },
@@ -41,6 +41,12 @@ export const SAMPLE_CARDS: Card[] = [
   {
     id: 'sample-striker',
     name: 'Buteur',
+    effect: '',
+    description: '',
+  },
+  {
+    id: 'sample-attacker',
+    name: 'Attaquant',
     effect: '',
     description: '',
   },

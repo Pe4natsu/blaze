@@ -20,6 +20,15 @@ export const GOALKEEPER_POSE: Pose = {
   ball: [91, 14],
 }
 
+/** Not in the list below: cards pick a pose by its place there, so adding one would change them. */
+// prettier-ignore
+export const PASSING_POSE: Pose = {
+  head: [43, 15], chest: [44, 32], hip: [47, 54],
+  arms: [[[29, 40], [17, 48]], [[59, 40], [71, 47]]],
+  legs: [[[41, 74], [34, 91], [43, 94]], [[60, 70], [70, 86], [78, 81]]],
+  ball: [90, 88],
+}
+
 // prettier-ignore
 export const OUTFIELD_POSES = {
   shooting: {
@@ -64,5 +73,3 @@ export const OUTFIELD_POSES = {
     legs: [[[66, 58], [62, 77], [71, 80]], [[36, 71], [17, 71], [10, 79]]],
   },
 } satisfies Record<string, Pose>
-
-export type PoseName = keyof typeof OUTFIELD_POSES
