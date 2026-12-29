@@ -1,6 +1,6 @@
 import type { Card, MatchState, Placement, PlayerId, Position } from '@/types/game'
 
-import { BAR_SLOTS, TABLE_BARS, TEAM_SIZE } from './table'
+import { BAR_NAMES, BAR_SLOTS, TABLE_BARS, TEAM_SIZE } from './table'
 
 export function createMatch(): MatchState {
   return {
@@ -14,9 +14,9 @@ export function createMatch(): MatchState {
   }
 }
 
-/** Recognised by name, so it also works for cards created or loaded by players. */
+/** Recognised by its displayed name, so it also works for cards created or loaded by players. */
 export function isGoalkeeperCard(card: Card): boolean {
-  return card.name.trim().toLowerCase() === 'gardien'
+  return card.name.trim().toLowerCase() === BAR_NAMES.goal.toLowerCase()
 }
 
 export function hasGoalkeeper(team: Placement[]): boolean {

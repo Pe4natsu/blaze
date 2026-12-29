@@ -29,8 +29,8 @@ const cardStore = useCardStore()
 <style scoped>
 ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: 0.9rem;
   margin-top: 0.75rem;
 }
 

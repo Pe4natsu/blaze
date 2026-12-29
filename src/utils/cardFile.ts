@@ -61,7 +61,7 @@ export function downloadCards(cards: Card[]): void {
   const url = URL.createObjectURL(new Blob([serializeCards(cards)], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'blaze-cartes.json'
+  link.download = 'blaze-cards.json'
   link.click()
   URL.revokeObjectURL(url)
 }

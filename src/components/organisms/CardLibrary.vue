@@ -55,9 +55,10 @@ function handleDragStart(event: DragEvent, cardId: string) {
 
 ul {
   display: grid;
-  gap: 0.4rem;
-  max-height: 24rem;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.75rem;
+  max-height: 27rem;
   overflow-y: auto;
-  padding: 3px;
+  padding: 5px;
 }
 </style>

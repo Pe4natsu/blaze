@@ -84,7 +84,7 @@ function handleGrab(placement: Placement | undefined) {
 .bars {
   display: grid;
   grid-template-columns: repeat(8, minmax(6.4rem, 1fr));
-  min-width: max-content;
+  min-width: calc(8 * 6.4rem);
 }
 
 .bar {
@@ -112,10 +112,10 @@ h3 {
 
 .rod {
   display: flex;
-  flex: 1;
+  flex: 0 0 42rem;
+  min-height: 0;
   flex-direction: column;
   justify-content: center;
-  min-height: 33rem;
   padding: 0.4rem 0.25rem;
   background:
     linear-gradient(90deg, #6d7674, #eef1f0 45%, #8b9492) center / 9px 100% no-repeat,

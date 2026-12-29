@@ -66,8 +66,8 @@ Only `name` is required. Keep the same `id` when editing a card so it stays on t
 
 Components follow atomic design in `src/components/`:
 
-- `atoms/`: single controls (button, input, die). Props and events only.
-- `molecules/`: small groups of atoms (card summary, table slot). Props and events only.
+- `atoms/`: single controls (button, input, die, card face). Props and events only.
+- `molecules/`: small groups of atoms (card button, table slot). Props and events only.
 - `organisms/`: whole sections (table, dice, card library). They read and change the stores.
 - `templates/`: page layouts made of slots.
 
@@ -78,3 +78,4 @@ Components follow atomic design in `src/components/`:
 - Table layout and team size: `src/utils/table.ts`
 - Placement and turns: `src/stores/match.ts`
 - Dice: `src/utils/dice.ts`
+- Player silhouettes: poses in `src/utils/poses.ts`, drawing in `src/utils/silhouettes.ts`

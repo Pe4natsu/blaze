@@ -22,14 +22,24 @@ onKeyStroke('Escape', () => {
     <template #top>
       <ScoreBoard />
     </template>
-    <GameTable />
-    <template #side>
-      <SelectionPanel />
-      <DicePanel />
+    <div class="field">
+      <GameTable />
       <template v-if="matchStore.match.phase === 'setup'">
         <TeamsPanel />
         <CardLibrary />
       </template>
+    </div>
+    <template #side>
+      <DicePanel />
+      <SelectionPanel />
     </template>
   </SidebarLayout>
 </template>
+
+<style scoped>
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+</style>
