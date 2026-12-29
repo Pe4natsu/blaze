@@ -1,53 +1,59 @@
 import type { Card } from '@/types/game'
 
-/** Effects are left empty on purpose: players decide them. */
+/** Effects and descriptions are left empty on purpose: players decide them. */
 export const SAMPLE_CARDS: Card[] = [
   {
     id: 'sample-wall',
-    name: 'Le Mur',
+    name: 'Gardien',
     effect: '',
-    description: 'Un gardien qui n\'a jamais lu le mot "espace".',
+    description: '',
   },
   {
     id: 'sample-sweeper',
     name: 'Libéro',
     effect: '',
-    description: 'Passe derrière tout le monde pour nettoyer.',
+    description: '',
   },
   {
-    id: 'sample-bruiser',
-    name: 'Le Dur',
+    id: 'sample-defender',
+    name: 'Défenseur',
     effect: '',
-    description: 'Arrive en retard, et fait exprès.',
+    description: '',
   },
   {
     id: 'sample-playmaker',
     name: 'Meneur de jeu',
     effect: '',
-    description: "Voit des passes qui n'existent pas encore.",
+    description: '',
   },
   {
-    id: 'sample-engine',
-    name: 'Le Moteur',
+    id: 'sample-midfielder',
+    name: 'Milieu',
     effect: '',
-    description: 'Court encore après le coup de sifflet final.',
+    description: '',
   },
   {
     id: 'sample-winger',
     name: 'Ailier',
     effect: '',
-    description: 'Connaît chaque centimètre de la ligne de touche.',
+    description: '',
   },
   {
     id: 'sample-striker',
     name: 'Buteur',
     effect: '',
-    description: 'Vit pour le bruit de la balle au fond du but.',
+    description: '',
+  },
+  {
+    id: 'sample-attacker',
+    name: 'Attaquant',
+    effect: '',
+    description: '',
   },
   {
     id: 'sample-captain',
     name: 'Capitaine',
     effect: '',
-    description: "Discute avec l'arbitre pour vous l'éviter.",
+    description: '',
   },
 ]

@@ -9,9 +9,13 @@ withDefaults(defineProps<Props>(), { isSideFirst: false })
 </script>
 
 <template>
-  <slot name="top" />
+  <div v-if="$slots.top" class="top">
+    <slot name="top" />
+  </div>
   <div class="layout" :class="{ 'is-side-first': isSideFirst }">
-    <slot />
+    <div class="content">
+      <slot />
+    </div>
     <aside class="side" :aria-label="sideLabel">
       <slot name="side" />
     </aside>
@@ -19,17 +23,26 @@ withDefaults(defineProps<Props>(), { isSideFirst: false })
 </template>
 
 <style scoped>
+.top {
+  margin-bottom: 0.75rem;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20rem;
   gap: 0.75rem;
   align-items: start;
-  margin-top: 0.75rem;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
 }
 
 .side {
   position: sticky;
-  top: 0.75rem;
+  top: var(--side-top, 0.75rem);
   display: grid;
   gap: 0.75rem;
   min-width: 0;

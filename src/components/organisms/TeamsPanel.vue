@@ -10,7 +10,7 @@ const matchStore = useMatchStore()
 </script>
 
 <template>
-  <BasePanel aria-label="Équipes">
+  <BasePanel class="teams" aria-label="Équipes">
     <TeamStatus
       v-for="player in PLAYER_IDS"
       :key="player"
@@ -22,3 +22,9 @@ const matchStore = useMatchStore()
     />
   </BasePanel>
 </template>
+
+<style scoped>
+.teams {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+</style>

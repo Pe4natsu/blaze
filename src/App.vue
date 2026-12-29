@@ -12,7 +12,8 @@ import AppLayout from '@/components/templates/AppLayout.vue'
       <AppHeader />
     </template>
     <RouterView v-slot="{ Component, route }">
-      <ErrorBoundary :key="route.path">
+      <!-- Rooms and the tutorial stay open while switching between their pages. -->
+      <ErrorBoundary :key="String(route.params.roomId ?? route.matched[0]?.path)">
         <component :is="Component" />
       </ErrorBoundary>
     </RouterView>

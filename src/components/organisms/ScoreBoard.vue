@@ -18,7 +18,9 @@ const status = computed(() => {
 
 function handleNewMatch() {
   if (
-    window.confirm('Remettre le score et les tours à zéro ? Les deux équipes restent sur la table.')
+    window.confirm(
+      'Remettre le score, les tours et le journal à zéro ? Les deux équipes restent sur la table.',
+    )
   ) {
     matchStore.resetMatch()
   }
@@ -37,6 +39,7 @@ function handleNewMatch() {
       <ButtonRow>
         <BaseButton
           v-if="matchStore.match.phase === 'setup'"
+          data-tutorial="start-match"
           variant="primary"
           :disabled="!matchStore.areTeamsReady"
           @click="matchStore.startPlay"
@@ -44,10 +47,17 @@ function handleNewMatch() {
           {{ matchStore.match.turn === 0 ? 'Commencer le match' : 'Reprendre le match' }}
         </BaseButton>
         <template v-else>
-          <BaseButton variant="primary" @click="matchStore.endTurn">Fin du tour</BaseButton>
-          <BaseButton @click="matchStore.editTeams">Modifier les équipes</BaseButton>
+          <BaseButton data-tutorial="end-turn" variant="primary" @click="matchStore.endTurn"
+            >Fin du tour</BaseButton
+          >
+          <BaseButton data-tutorial="edit-teams" @click="matchStore.editTeams"
+            >Modifier les équipes</BaseButton
+          >
         </template>
-        <BaseButton v-if="matchStore.match.turn > 0" @click="handleNewMatch"
+        <BaseButton
+          v-if="matchStore.match.turn > 0"
+          data-tutorial="new-match"
+          @click="handleNewMatch"
           >Nouveau match</BaseButton
         >
       </ButtonRow>
@@ -67,18 +77,20 @@ function handleNewMatch() {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.45rem 0.55rem;
 }
 
 .center {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  min-width: 16rem;
   gap: 0.5rem 1rem;
 }
 
 .status {
-  font: 600 1.2rem/1.2 var(--font-display);
+  font: 500 1.12rem/1.2 var(--font-heading);
 }
 </style>

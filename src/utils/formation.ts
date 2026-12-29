@@ -1,6 +1,6 @@
-import type { MatchState, Placement, PlayerId, Position } from '@/types/game'
+import type { Card, MatchState, Placement, PlayerId, Position } from '@/types/game'
 
-import { BAR_SLOTS, TABLE_BARS, TEAM_SIZE } from './table'
+import { BAR_NAMES, BAR_SLOTS, TABLE_BARS, TEAM_SIZE } from './table'
 
 export function createMatch(): MatchState {
   return {
@@ -11,7 +11,13 @@ export function createMatch(): MatchState {
     placements: [],
     dice: { count: 2, sides: 6 },
     roll: [],
+    rollCount: 0,
   }
+}
+
+/** Recognised by its displayed name, so it also works for cards created or loaded by players. */
+export function isGoalkeeperCard(card: Card): boolean {
+  return card.name.trim().toLowerCase() === BAR_NAMES.goal.toLowerCase()
 }
 
 export function hasGoalkeeper(team: Placement[]): boolean {

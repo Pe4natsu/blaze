@@ -46,7 +46,9 @@ async function handleFileChange(event: Event) {
 <template>
   <div class="actions">
     <ButtonRow>
-      <BaseButton @click="downloadCards(cardStore.cards)">Enregistrer dans un fichier</BaseButton>
+      <BaseButton data-tutorial="save-cards" @click="downloadCards(cardStore.cards)"
+        >Enregistrer dans un fichier</BaseButton
+      >
       <BaseButton @click="fileInput?.click()">Charger un fichier</BaseButton>
       <BaseButton @click="handleRestore">Rétablir les exemples</BaseButton>
       <input

@@ -1,24 +1,25 @@
-import { useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 
-import type { MatchState, Placement, PlayerId, Position, Selection } from '@/types/game'
+import type { Placement, PlayerId, Position, Selection } from '@/types/game'
 import { PLAYER_IDS } from '@/types/game'
 import { rollDice } from '@/utils/dice'
 import {
   countOutfield,
   createMatch,
   getTeamPositions,
+  isGoalkeeperCard,
   isTeamReady,
   pickRandom,
 } from '@/utils/formation'
 import { OUTFIELD_SIZE } from '@/utils/table'
 
 import { useCardStore } from './cards'
+import { useGameState } from './roomGame'
 
 export const useMatchStore = defineStore('match', () => {
   const cardStore = useCardStore()
-  const match = useLocalStorage<MatchState>('blaze:match:v1', createMatch)
+  const match = useGameState('match', 'blaze:match:v1', createMatch)
   const selection = ref<Selection | null>(null)
 
   const selectedPlacement = computed(() => {
@@ -118,8 +119,11 @@ export const useMatchStore = defineStore('match', () => {
       OUTFIELD_SIZE - countOutfield(getTeam(player)),
     )
 
+    const goalkeeperCards = cards.filter(isGoalkeeperCard)
+    const outfieldCards = cards.filter((card) => !isGoalkeeperCard(card))
     for (const position of [...goal, ...outfield]) {
-      const [card] = pickRandom(cards, 1)
+      const suitable = position.bar === 'goal' ? goalkeeperCards : outfieldCards
+      const [card] = pickRandom(suitable.length > 0 ? suitable : cards, 1)
       if (card) addPlacement(position, card.id)
     }
     selection.value = null
@@ -150,14 +154,15 @@ export const useMatchStore = defineStore('match', () => {
   }
 
   function resetMatch() {
-    const { placements, dice } = match.value
-    match.value = { ...createMatch(), placements, dice }
+    const { placements, dice, rollCount } = match.value
+    match.value = { ...createMatch(), placements, dice, rollCount }
     resetActivations()
     selection.value = null
   }
 
   function roll() {
     match.value.roll = rollDice(match.value.dice)
+    match.value.rollCount++
   }
 
   function changeScore(player: PlayerId, delta: number) {

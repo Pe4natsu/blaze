@@ -35,9 +35,7 @@ function update(changes: Partial<Card>) {
       />
     </FormField>
     <div class="footer">
-      <span class="hint"
-        >Les modifications sont enregistrées dans ce navigateur au fil de la saisie.</span
-      >
+      <span class="hint"> Les modifications sont enregistrées au fil de la saisie. </span>
       <BaseButton variant="danger" @click="emit('delete')">Supprimer</BaseButton>
     </div>
   </form>

@@ -1,25 +1,36 @@
 @import '@fontsource/barlow-condensed/500.css';
 @import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/600.css';
 
 :root {
   color-scheme: light;
 
-  --color-ink: #1c2523;
-  --color-ink-soft: #55615d;
-  --color-page: #e6eae7;
-  --color-surface: #fbfcfb;
-  --color-line: #c3ccc7;
-  --color-field: #7d9c88;
-  --color-field-line: #a9c0b0;
-  --color-wood: #5b2e1a;
-  --color-wood-light: #7c452a;
-  --color-red: #b3261e;
-  --color-blue: #1d4b94;
-  --color-highlight: #ffd23f;
-  --color-focus: #0b6e4f;
-  --color-error: #9b1c14;
+  --color-ink: #1d2836;
+  --color-ink-soft: #5b6675;
+  --color-page: #2b4257;
+  --color-surface: #f6f0e1;
+  --color-control: #fffdf6;
+  --color-line: #b3aa92;
+  --color-board: #1a2736;
+  --color-field: #578b54;
+  --color-field-light: #649a5f;
+  --color-chalk: rgb(246 240 225 / 75%);
+  --color-red: #b5302c;
+  --color-blue: #22558f;
+  --color-gold: #ddb659;
+  --color-highlight: #f2bf3f;
+  --color-error: #a32a22;
 
-  --radius: 6px;
+  /* Printed cardboard grain, laid over a flat colour. */
+  --paper: url('./paper.svg');
+  --radius: 7px;
+
+  /* Shared by the dice and the log, which waits for them to land. */
+  --roll-duration: 0.9s;
+  --roll-stagger: 0.08s;
+
+  --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
@@ -30,8 +41,9 @@
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
-  background: var(--color-page);
+  background: var(--paper) var(--color-page);
   color: var(--color-ink);
   font:
     15px/1.45 system-ui,
@@ -54,10 +66,15 @@ ul {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.15;
   text-wrap: balance;
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
 }
 
 h1 {
@@ -76,8 +93,10 @@ textarea {
   font: inherit;
 }
 
+/* Dark and light rings together stay visible on both the mat and the panels. */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  box-shadow: 0 0 0 2px var(--color-control);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -86,6 +105,6 @@ textarea {
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--color-control);
   font-weight: 400;
 }

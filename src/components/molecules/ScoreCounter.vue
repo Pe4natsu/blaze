@@ -35,19 +35,28 @@ const emit = defineEmits<{ change: [delta: number] }>()
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  color: var(--color-control);
 }
 
 .red {
-  color: var(--color-red);
+  background: var(--paper) var(--color-red);
 }
 
 .blue {
-  color: var(--color-blue);
+  background: var(--paper) var(--color-blue);
 }
 
+/* A flip-over number tile. */
 .score {
-  min-width: 2.5rem;
-  font: 600 2.4rem/1 var(--font-display);
+  min-width: 3rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+  background: linear-gradient(#fffdf6 49%, #cfc7b1 49% 51%, #f1ead8 51%);
+  box-shadow: 0 2px 3px rgb(10 20 30 / 40%);
+  color: var(--color-ink);
+  font: 600 2.1rem/1.35 var(--font-heading);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
