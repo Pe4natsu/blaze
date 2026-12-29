@@ -1,0 +1,78 @@
+# Blaze
+
+Prototype of a 1v1 card and dice game played on a baby-foot table. Both players share one screen.
+The interface is in French.
+
+## Commands
+
+```sh
+npm install
+npm run dev         # start the app locally
+npm test            # run the tests
+npm run lint        # check code style
+npm run build       # type-check and build into dist/
+```
+
+## Checks and deployment
+
+- `.github/workflows/sanity.yml` lints, tests, type-checks and builds every push to `main`.
+- `.github/workflows/deploy.yml` builds and publishes to GitHub Pages when a tag is pushed:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Set these once in the GitHub repository settings:
+
+1. **Pages > Build and deployment > Source**: choose **GitHub Actions**.
+2. **Environments > github-pages > Deployment branches and tags**: if deployments are limited to
+   `main`, add a **tag** rule with the pattern `*`. Otherwise GitHub rejects tag deployments.
+
+`dist/` uses relative URLs and hash routes, so it works from any sub-path, including GitHub Pages.
+
+## How it works
+
+- **Cards**: write each card's name, effect and description. The sample cards have no
+  effect: you decide them. Save the set to a JSON file and load it back later or on another computer.
+- **Match**: place 11 cards per team, one of them in goal, then start the match. Roll the dice,
+  move or activate cards and keep the score.
+
+The app never applies effects or compares the dice with the cards: players decide what happens and
+move cards, activate them or change the score by hand.
+Cards and the current match are saved in the browser.
+
+## Card file format
+
+```json
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "striker",
+      "name": "Striker",
+      "effect": "Score 1 goal.",
+      "description": "Lives for the sound of the goal."
+    }
+  ]
+}
+```
+
+Only `name` is required. Keep the same `id` when editing a card so it stays on the table.
+
+## Code structure
+
+Components follow atomic design in `src/components/`:
+
+- `atoms/`: single controls (button, input, die). Props and events only.
+- `molecules/`: small groups of atoms (card summary, table slot). Props and events only.
+- `organisms/`: whole sections (table, dice, card library). They read and change the stores.
+- `templates/`: page layouts made of slots.
+
+`src/pages/` assembles organisms into templates.
+
+## Changing the rules
+
+- Table layout and team size: `src/utils/table.ts`
+- Placement and turns: `src/stores/match.ts`
+- Dice: `src/utils/dice.ts`

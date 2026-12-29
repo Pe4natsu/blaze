@@ -1,0 +1,44 @@
+import userEvent from '@testing-library/user-event'
+import { cleanup, render, screen, within } from '@testing-library/vue'
+import { createPinia } from 'pinia'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+
+import router from '@/router'
+
+import MatchPage from '../MatchPage.vue'
+
+beforeEach(() => localStorage.clear())
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+test('plays a turn: place teams, roll, activate a card and score', async () => {
+  const user = userEvent.setup()
+  render(MatchPage, { global: { plugins: [createPinia(), router] } })
+
+  const library = within(screen.getByRole('region', { name: 'Bibliothèque de cartes' }))
+  await user.click(library.getByRole('button', { name: /Buteur/ }))
+  await user.click(screen.getByRole('button', { name: 'Attaque Rouge, place 3 : vide' }))
+  screen.getByRole('button', { name: 'Attaque Rouge, place 3 : Buteur' })
+
+  const start = screen.getByRole<HTMLButtonElement>('button', { name: 'Commencer le match' })
+  expect(start.disabled).toBe(true)
+  await user.click(screen.getByRole('button', { name: 'Compléter Rouge au hasard' }))
+  await user.click(screen.getByRole('button', { name: 'Compléter Bleu au hasard' }))
+  await user.click(start)
+  screen.getByText('Tour 1 : à Rouge de jouer')
+
+  vi.spyOn(Math, 'random').mockReturnValue(0.99)
+  await user.click(screen.getByRole('button', { name: 'Lancer les dés' }))
+  screen.getByText('Total 12')
+  await user.click(screen.getByRole('button', { name: 'Attaque Rouge, place 3 : Buteur' }))
+  await user.click(screen.getByRole('button', { name: 'Activer' }))
+  screen.getByRole('button', { name: 'Attaque Rouge, place 3 : Buteur, activée' })
+
+  await user.click(screen.getByRole('button', { name: 'Ajouter un but à Rouge' }))
+  expect(screen.getByRole('status', { name: 'Score de Rouge' }).textContent).toBe('1')
+
+  await user.click(screen.getByRole('button', { name: 'Fin du tour' }))
+  screen.getByText('Tour 2 : à Bleu de jouer')
+})
