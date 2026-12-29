@@ -13,6 +13,8 @@ it.each([
   ['/cards', { Accueil: '#/', Cartes: '#/cards' }],
   ['/local', { Accueil: '#/', Match: '#/local', Cartes: '#/local/cards' }],
   ['/local/cards', { Accueil: '#/', Match: '#/local', Cartes: '#/local/cards' }],
+  ['/tutorial', { Accueil: '#/', Match: '#/tutorial', Cartes: '#/tutorial/cards' }],
+  ['/tutorial/cards', { Accueil: '#/', Match: '#/tutorial', Cartes: '#/tutorial/cards' }],
   ['/room/abc234', { Accueil: '#/', Match: '#/room/abc234', Cartes: '#/room/abc234/cards' }],
   ['/room/abc234/cards', { Accueil: '#/', Match: '#/room/abc234', Cartes: '#/room/abc234/cards' }],
 ])('links to the match only inside a game: %s', async (path, expected) => {

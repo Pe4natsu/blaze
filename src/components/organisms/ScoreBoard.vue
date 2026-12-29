@@ -39,6 +39,7 @@ function handleNewMatch() {
       <ButtonRow>
         <BaseButton
           v-if="matchStore.match.phase === 'setup'"
+          data-tutorial="start-match"
           variant="primary"
           :disabled="!matchStore.areTeamsReady"
           @click="matchStore.startPlay"
@@ -46,10 +47,17 @@ function handleNewMatch() {
           {{ matchStore.match.turn === 0 ? 'Commencer le match' : 'Reprendre le match' }}
         </BaseButton>
         <template v-else>
-          <BaseButton variant="primary" @click="matchStore.endTurn">Fin du tour</BaseButton>
-          <BaseButton @click="matchStore.editTeams">Modifier les équipes</BaseButton>
+          <BaseButton data-tutorial="end-turn" variant="primary" @click="matchStore.endTurn"
+            >Fin du tour</BaseButton
+          >
+          <BaseButton data-tutorial="edit-teams" @click="matchStore.editTeams"
+            >Modifier les équipes</BaseButton
+          >
         </template>
-        <BaseButton v-if="matchStore.match.turn > 0" @click="handleNewMatch"
+        <BaseButton
+          v-if="matchStore.match.turn > 0"
+          data-tutorial="new-match"
+          @click="handleNewMatch"
           >Nouveau match</BaseButton
         >
       </ButtonRow>

@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
-const MODES = [
+const CHOICES = [
   { route: 'match', name: 'Mode local', description: 'Deux joueurs sur le même écran.' },
   {
     route: 'multiplayer',
     name: 'Mode multijoueur',
     description: 'Jouez en ligne dans une salle partagée.',
+  },
+  {
+    route: 'tutorial-match',
+    name: 'Tutoriel',
+    description: 'Découvrez comment utiliser cette application.',
   },
 ]
 </script>
@@ -14,10 +19,15 @@ const MODES = [
 <template>
   <div class="home">
     <h1>Blaze</h1>
-    <nav aria-label="Modes de jeu">
-      <RouterLink v-for="mode in MODES" :key="mode.route" :to="{ name: mode.route }" class="mode">
-        <span class="name">{{ mode.name }}</span>
-        {{ mode.description }}
+    <nav aria-label="Menu">
+      <RouterLink
+        v-for="choice in CHOICES"
+        :key="choice.route"
+        :to="{ name: choice.route }"
+        class="choice"
+      >
+        <span class="name">{{ choice.name }}</span>
+        {{ choice.description }}
       </RouterLink>
     </nav>
   </div>
@@ -43,7 +53,7 @@ nav {
   gap: 1rem;
 }
 
-.mode {
+.choice {
   display: grid;
   gap: 0.4rem;
   padding: 1.5rem;
@@ -57,8 +67,12 @@ nav {
   transition: translate 0.12s ease-out;
 }
 
-.mode:hover {
+.choice:hover {
   translate: 0 -3px;
+}
+
+.choice:last-child {
+  grid-column: 1 / -1;
 }
 
 .name {
@@ -66,7 +80,7 @@ nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mode {
+  .choice {
     transition: none;
   }
 }

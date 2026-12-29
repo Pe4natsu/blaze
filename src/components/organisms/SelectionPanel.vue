@@ -37,14 +37,16 @@ function handleMove() {
         <ButtonRow>
           <BaseButton
             v-if="matchStore.match.phase === 'play'"
+            data-tutorial="activate"
             variant="primary"
             @click="matchStore.toggleActivated(placement.id)"
           >
             {{ placement.isActivated ? "Annuler l'activation" : 'Activer' }}
           </BaseButton>
-          <BaseButton @click="handleMove">Déplacer</BaseButton>
+          <BaseButton data-tutorial="move" @click="handleMove">Déplacer</BaseButton>
           <BaseButton
             v-if="matchStore.canRemove(placement)"
+            data-tutorial="remove"
             variant="danger"
             @click="matchStore.removePlacement(placement.id)"
           >

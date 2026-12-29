@@ -18,7 +18,7 @@ const isNewRoll = computed(() => matchStore.match.rollCount !== savedRollCount)
 <template>
   <BasePanel aria-label="Dés">
     <DiceSettingsFields v-model="matchStore.match.dice" />
-    <BaseButton variant="primary" @click="matchStore.roll">
+    <BaseButton data-tutorial="roll" variant="primary" @click="matchStore.roll">
       {{ matchStore.match.roll.length === 0 ? 'Lancer les dés' : 'Relancer les dés' }}
     </BaseButton>
     <div class="result" role="status" :style="{ '--last-die': matchStore.match.roll.length - 1 }">

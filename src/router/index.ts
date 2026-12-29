@@ -18,6 +18,14 @@ const router = createRouter({
       component: () => import('@/pages/MultiplayerPage.vue'),
     },
     {
+      path: '/tutorial',
+      component: () => import('@/pages/TutorialPage.vue'),
+      children: [
+        { path: '', name: 'tutorial-match', component: () => import('@/pages/MatchPage.vue') },
+        { path: 'cards', name: 'tutorial-cards', component: () => import('@/pages/CardsPage.vue') },
+      ],
+    },
+    {
       // The room page stays open, and so connected, while its players switch between both pages.
       path: '/room/:roomId([a-z0-9]+)',
       component: () => import('@/pages/RoomPage.vue'),

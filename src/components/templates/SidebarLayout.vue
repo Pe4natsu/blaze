@@ -42,7 +42,7 @@ withDefaults(defineProps<Props>(), { isSideFirst: false })
 
 .side {
   position: sticky;
-  top: 0.75rem;
+  top: var(--side-top, 0.75rem);
   display: grid;
   gap: 0.75rem;
   min-width: 0;

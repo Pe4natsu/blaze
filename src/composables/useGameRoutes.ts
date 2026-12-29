@@ -14,6 +14,8 @@ export function useGameRoutes() {
     }
     const isLocalGame = route.name === 'match' || route.name === 'match-cards'
     if (isLocalGame) return { match: { name: 'match' }, cards: { name: 'match-cards' } }
+    const isTutorial = route.name === 'tutorial-match' || route.name === 'tutorial-cards'
+    if (isTutorial) return { match: { name: 'tutorial-match' }, cards: { name: 'tutorial-cards' } }
     return { cards: { name: 'cards' } }
   })
 }

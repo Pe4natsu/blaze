@@ -1,6 +1,6 @@
 import { useEventListener } from '@vueuse/core'
 import { type DataConnection, Peer } from 'peerjs'
-import { computed, onUnmounted, ref, shallowReactive, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowReactive, watch } from 'vue'
 
 import { useRoomGameStore } from '@/stores/roomGame'
 import type { GuestMessage, HostMessage, RoomSave, RoomStatus } from '@/types/room'
@@ -155,7 +155,7 @@ export function useRoom(roomId: string) {
 
   // Tells the other players at once, instead of after a timeout.
   useEventListener(window, 'pagehide', disconnect)
-  onUnmounted(() => {
+  onBeforeUnmount(() => {
     disconnect()
     roomGame.game = null
   })

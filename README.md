@@ -95,4 +95,5 @@ Components follow atomic design in `src/components/`:
 - Log texts: `src/stores/log.ts`, PDF: `src/utils/logPdf.ts`
 - Online rooms: connection in `src/composables/useRoom.ts`, shared changes in `src/utils/gameSync.ts`.
   New fields in the match state are shared without extra code.
+- Tutorial steps: `src/content/tutorial.ts`. Update them when a feature changes.
 - Player silhouettes: poses in `src/utils/poses.ts`, drawing in `src/utils/silhouettes.ts`
