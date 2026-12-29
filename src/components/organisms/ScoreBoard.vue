@@ -72,9 +72,11 @@ function handleNewMatch() {
 
 .center {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  min-width: 16rem;
   gap: 0.5rem 1rem;
 }
 

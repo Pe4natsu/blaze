@@ -19,9 +19,7 @@ onKeyStroke('Escape', () => {
 
 <template>
   <SidebarLayout side-label="Commandes du match">
-    <template #top>
-      <ScoreBoard />
-    </template>
+    <ScoreBoard />
     <div class="field">
       <GameTable />
       <template v-if="matchStore.match.phase === 'setup'">
