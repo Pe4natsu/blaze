@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BasePanel from '@/components/atoms/BasePanel.vue'
+import ButtonRow from '@/components/atoms/ButtonRow.vue'
 import { useLogStore } from '@/stores/log'
-import type { LogEntry } from '@/types/game'
+import { groupByTurn } from '@/utils/logTurns'
 import { PLAYER_NAMES } from '@/utils/table'
 
 const logStore = useLogStore()
@@ -12,36 +13,53 @@ const logStore = useLogStore()
 // Entries saved earlier are shown at once, only new ones appear with an animation.
 const savedIds = new Set(logStore.entries.map((entry) => entry.id))
 
-/** Oldest first, so a match reads from top to bottom. The store keeps the newest first. */
-const turns = computed(() => {
-  const groups: { turn: number; entries: LogEntry[] }[] = []
-  for (const entry of [...logStore.entries].reverse()) {
-    const last = groups.at(-1)
-    if (last?.turn === entry.turn) last.entries.push(entry)
-    else groups.push({ turn: entry.turn, entries: [entry] })
+const turns = computed(() => groupByTurn(logStore.entries))
+
+const hasDownloadFailed = ref(false)
+
+async function handleDownload() {
+  hasDownloadFailed.value = false
+  try {
+    // The PDF library is large, so it is only loaded when it is needed.
+    const { downloadLogPdf } = await import('@/utils/logPdf')
+    downloadLogPdf(logStore.entries)
+  } catch (err) {
+    console.error(err)
+    hasDownloadFailed.value = true
   }
-  return groups
-})
+}
 </script>
 
 <template>
   <BasePanel aria-label="Journal">
     <div class="header">
       <h2>Journal</h2>
-      <BaseButton
-        aria-label="Effacer le journal"
-        :disabled="turns.length === 0"
-        @click="logStore.clear"
-      >
-        Effacer
-      </BaseButton>
+      <ButtonRow>
+        <BaseButton
+          aria-label="Télécharger le journal en PDF"
+          :disabled="turns.length === 0"
+          @click="handleDownload"
+        >
+          Télécharger
+        </BaseButton>
+        <BaseButton
+          aria-label="Effacer le journal"
+          :disabled="turns.length === 0"
+          @click="logStore.clear"
+        >
+          Effacer
+        </BaseButton>
+      </ButtonRow>
     </div>
+    <p v-if="hasDownloadFailed" class="error" role="alert">
+      Le PDF n'a pas pu être créé. Réessayez.
+    </p>
     <p v-if="turns.length === 0" class="empty">Les actions du match s'affichent ici.</p>
     <!-- Focusable so it can be scrolled with the keyboard. -->
     <div v-else class="turns" role="region" aria-label="Actions du match" tabindex="0">
       <div class="timeline">
-        <section v-for="{ turn, entries } in turns" :key="turn">
-          <h3>{{ turn === 0 ? 'Préparation' : `Tour ${turn}` }}</h3>
+        <section v-for="{ title, entries } in turns" :key="title">
+          <h3>{{ title }}</h3>
           <ul>
             <li
               v-for="entry in entries"
@@ -76,6 +94,10 @@ h3 {
   margin-bottom: 0.3rem;
   color: var(--color-ink-soft);
   font: 500 0.9rem/1.2 var(--font-heading);
+}
+
+.error {
+  color: var(--color-error);
 }
 
 .empty {

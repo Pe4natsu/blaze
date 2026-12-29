@@ -101,5 +101,5 @@ it('logs a roll without a player before the match starts', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0.99)
   matchStore.roll()
   vi.restoreAllMocks()
-  expect(getTexts()).toEqual(['- Lancé de 2d6 : 6 + 6 = 12'])
+  expect(getTexts()).toEqual(['- Lancer de 2d6 : 6 + 6 = 12'])
 })

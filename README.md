@@ -43,6 +43,7 @@ move cards, activate them or change the score by hand.
 Dragging a card off the table removes it.
 The dice can be rolled at any time, even before the match starts.
 The log lists every action, oldest first. Starting a new match empties it, and so does its "Effacer" button.
+"Télécharger" saves it as a PDF.
 Filling a team at random puts the card named "Gardien" in goal and never on another bar.
 Cards, the current match and its log are saved in the browser.
 
@@ -91,7 +92,7 @@ Components follow atomic design in `src/components/`:
 - Table layout and team size: `src/utils/table.ts`
 - Placement and turns: `src/stores/match.ts`
 - Dice: `src/utils/dice.ts`
-- Log texts: `src/stores/log.ts`
+- Log texts: `src/stores/log.ts`, PDF: `src/utils/logPdf.ts`
 - Online rooms: connection in `src/composables/useRoom.ts`, shared changes in `src/utils/gameSync.ts`.
   New fields in the match state are shared without extra code.
 - Player silhouettes: poses in `src/utils/poses.ts`, drawing in `src/utils/silhouettes.ts`

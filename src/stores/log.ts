@@ -108,7 +108,7 @@ export const useLogStore = defineStore('log', () => {
     const { roll, dice, phase, activePlayer } = matchStore.match
     const result = roll.length > 1 ? `${roll.join(' + ')} = ${sumDice(roll)}` : roll.join()
     const text = `${roll.length}d${dice.sides} : ${result}`
-    if (phase === 'setup') return add(`Lancé de ${text}`, { diceCount: roll.length })
+    if (phase === 'setup') return add(`Lancer de ${text}`, { diceCount: roll.length })
     add(`lance ${text}`, { player: activePlayer, diceCount: roll.length })
   }
 
