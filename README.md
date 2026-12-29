@@ -33,8 +33,8 @@ Set these once in the GitHub repository settings:
 
 ## How it works
 
-- **Cards**: write each card's name, effect and description. The sample cards have no
-  effect: you decide them. Save the set to a JSON file and load it back later or on another computer.
+- **Cards**: write each card's name, effect and description. The sample cards only have
+  a name: you write the rest. Save the set to a JSON file and load it back later or on another computer.
 - **Match**: place 11 cards per team, one of them in goal, then start the match. Roll the dice,
   move or activate cards and keep the score.
 
