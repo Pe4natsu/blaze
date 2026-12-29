@@ -56,4 +56,8 @@ function handleDelete() {
   justify-content: space-between;
   gap: 0.75rem;
 }
+
+h1 {
+  color: var(--color-surface);
+}
 </style>

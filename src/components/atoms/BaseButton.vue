@@ -14,10 +14,11 @@ withDefaults(defineProps<Props>(), { variant: 'default' })
 .button {
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--color-line);
+  border-bottom-width: 3px;
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-control);
   color: var(--color-ink);
-  font-weight: 500;
+  font: 500 0.95rem/1.5 var(--font-heading);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -26,15 +27,18 @@ withDefaults(defineProps<Props>(), { variant: 'default' })
   border-color: var(--color-ink-soft);
 }
 
+.button:active:not(:disabled) {
+  translate: 0 1px;
+}
+
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 .primary {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-surface);
+  border-color: #a87a14;
+  background: var(--color-highlight);
 }
 
 .danger {

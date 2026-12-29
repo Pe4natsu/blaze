@@ -9,8 +9,10 @@
   align-content: start;
   gap: 0.75rem;
   padding: 0.9rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  border-radius: 9px;
+  background: var(--paper) var(--color-surface);
+  box-shadow:
+    0 4px 0 #bdb399,
+    0 9px 14px rgb(10 20 30 / 35%);
 }
 </style>

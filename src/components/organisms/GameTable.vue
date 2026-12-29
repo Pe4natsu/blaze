@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import TableBar from '@/components/atoms/TableBar.vue'
 import TableSlot from '@/components/molecules/TableSlot.vue'
 import DragPreview from '@/components/organisms/DragPreview.vue'
 import { useTableDrag } from '@/composables/useTableDrag'
 import { useCardStore } from '@/stores/cards'
 import { useMatchStore } from '@/stores/match'
 import type { BarId, Placement, PlayerId, Position } from '@/types/game'
-import { BAR_NAMES, BAR_SLOTS, PLAYER_NAMES, TABLE_BARS } from '@/utils/table'
+import { BAR_SLOTS, TABLE_BARS } from '@/utils/table'
 
 const cardStore = useCardStore()
 const matchStore = useMatchStore()
@@ -56,34 +57,30 @@ function handleGrab(placement: Placement | undefined) {
 <template>
   <section class="table" data-table aria-label="Table">
     <div class="bars">
-      <div
+      <TableBar
         v-for="({ player, bar, slots }, index) in bars"
         :key="`${player}-${bar}`"
-        class="bar"
-        :class="[player, { 'is-over': isOver(player, bar) }]"
+        :player="player"
+        :bar="bar"
+        :is-over="isOver(player, bar)"
         :data-bar="index"
-        role="group"
-        :aria-label="`${BAR_NAMES[bar]} ${PLAYER_NAMES[player]}`"
       >
-        <h3>{{ BAR_NAMES[bar] }}</h3>
-        <ul class="rod">
-          <TableSlot
-            v-for="slot in slots"
-            :key="slot.position.slot"
-            :position="slot.position"
-            :card="slot.card"
-            :is-droppable="slot.isDroppable"
-            :is-selected="slot.isSelected"
-            :is-dragged="slot.isDragged"
-            :is-over="isOver(player, bar, slot.position.slot)"
-            :is-activated="slot.isActivated"
-            @select="handleSelect(slot.placement)"
-            @drop="matchStore.dropAt(slot.position)"
-            @grab="handleGrab(slot.placement)"
-            @release="matchStore.selection = null"
-          />
-        </ul>
-      </div>
+        <TableSlot
+          v-for="slot in slots"
+          :key="slot.position.slot"
+          :position="slot.position"
+          :card="slot.card"
+          :is-droppable="slot.isDroppable"
+          :is-selected="slot.isSelected"
+          :is-dragged="slot.isDragged"
+          :is-over="isOver(player, bar, slot.position.slot)"
+          :is-activated="slot.isActivated"
+          @select="handleSelect(slot.placement)"
+          @drop="matchStore.dropAt(slot.position)"
+          @grab="handleGrab(slot.placement)"
+          @release="matchStore.selection = null"
+        />
+      </TableBar>
     </div>
     <DragPreview :action="action?.type" />
   </section>
@@ -92,64 +89,63 @@ function handleGrab(placement: Placement | undefined) {
 <style scoped>
 .table {
   overflow-x: auto;
-  padding: 0 14px 14px;
+  padding: 0 12px 46px;
   border-radius: 10px;
-  background: var(--color-wood);
+  background: var(--paper) var(--color-board);
+  box-shadow:
+    0 5px 0 #101a26,
+    0 11px 18px rgb(10 20 30 / 45%);
 }
 
 .bars {
   display: grid;
   grid-template-columns: repeat(8, minmax(6.4rem, 1fr));
   min-width: calc(8 * 6.4rem);
-}
-
-.bar {
-  display: flex;
-  flex-direction: column;
-}
-
-h3 {
-  padding: 0.35rem 0;
-  border-bottom: 5px solid;
-  background: var(--color-wood);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 500;
-  text-align: center;
-}
-
-.red h3 {
-  border-bottom-color: var(--color-red);
-}
-
-.blue h3 {
-  border-bottom-color: var(--color-blue);
-}
-
-.rod {
-  display: flex;
-  flex: 0 0 42rem;
-  min-height: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0.4rem 0.25rem;
+  position: relative;
+  isolation: isolate;
+  /* Centre spot and circle, halfway line, paper grain, mown stripes. */
   background:
-    linear-gradient(90deg, #6d7674, #eef1f0 45%, #8b9492) center / 9px 100% no-repeat,
-    var(--color-field);
+    radial-gradient(
+      circle at 50% 52.6%,
+      var(--color-surface) 4px,
+      transparent 5px 6.4rem,
+      var(--color-chalk) 6.45rem 6.62rem,
+      transparent 6.67rem
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 1.5px),
+      var(--color-chalk) 0 calc(50% + 1.5px),
+      transparent 0
+    ),
+    var(--paper),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-field) 0 6.25%,
+      var(--color-field-light) 6.25% 12.5%
+    );
 }
 
-.is-over .rod {
-  background:
-    linear-gradient(90deg, #6d7674, #eef1f0 45%, #8b9492) center / 9px 100% no-repeat,
-    color-mix(in srgb, var(--color-highlight) 35%, var(--color-field));
+/* Penalty areas. */
+.bars::before,
+.bars::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(50% + 18px);
+  width: 15.5%;
+  height: 25rem;
+  border: 3px solid var(--color-chalk);
+  translate: 0 -50%;
+  content: '';
 }
 
-.bar.is-over h3 {
-  border-bottom-color: var(--color-highlight);
+.bars::before {
+  left: 0;
+  border-left: 0;
 }
 
-/* Halfway line, drawn between the two midfield bars. */
-.bar:nth-child(4) .rod {
-  box-shadow: inset -2px 0 var(--color-field-line);
+.bars::after {
+  right: 0;
+  border-right: 0;
 }
 </style>

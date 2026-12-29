@@ -85,7 +85,6 @@ function followPointer() {
   width: 5.6rem;
   margin: -3.9rem 0 0 -2.8rem;
   border-radius: 8px;
-  box-shadow: 0 10px 14px rgb(28 37 35 / 45%);
   transition:
     scale 0.15s ease-out,
     opacity 0.15s ease-out;

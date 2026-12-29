@@ -67,7 +67,7 @@ function handleNewMatch() {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding: 0.5rem 0.9rem;
+  padding: 0.45rem 0.55rem;
 }
 
 .center {
@@ -81,6 +81,6 @@ function handleNewMatch() {
 }
 
 .status {
-  font: 600 1.2rem/1.2 var(--font-display);
+  font: 500 1.12rem/1.2 var(--font-heading);
 }
 </style>

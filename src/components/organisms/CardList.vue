@@ -36,5 +36,6 @@ ul {
 
 .empty {
   margin-top: 0.75rem;
+  color: var(--color-surface);
 }
 </style>

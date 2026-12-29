@@ -15,10 +15,13 @@ defineProps<Props>()
   display: grid;
   width: 2.6rem;
   height: 2.6rem;
-  border: 2px solid var(--color-ink);
-  border-radius: 8px;
-  background: #fff;
-  font: 600 1.5rem/1 var(--font-display);
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #fffef8, #ebe3cd);
+  box-shadow:
+    inset 0 -3px 4px rgb(110 95 55 / 28%),
+    0 3px 4px rgb(10 20 30 / 30%);
+  font: 600 1.45rem/1 var(--font-heading);
   place-items: center;
   animation: land 0.25s ease-out;
 }

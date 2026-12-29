@@ -87,21 +87,32 @@ function handleDragStart(event: DragEvent) {
   padding: 0.1rem 0;
 }
 
+/* A collar clamped on the rod. TableBar provides the team colour. */
 .spot {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.75rem;
+  height: 1.05rem;
   padding: 0;
-  border: 2px solid rgb(28 37 35 / 35%);
-  border-radius: 50%;
-  background: var(--color-field);
+  border: 1.5px solid var(--color-surface);
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 38%),
+      rgb(255 255 255 / 30%) 34%,
+      transparent 58%,
+      rgb(0 0 0 / 38%)
+    ),
+    var(--team);
+  box-shadow: 0 2px 3px rgb(10 25 10 / 50%);
 }
 
 .spot.is-droppable {
   width: 92%;
   height: 1.7rem;
-  border: 2px dashed var(--color-ink);
+  border: 2px dashed var(--color-control);
   border-radius: var(--radius);
-  background: var(--color-field-line);
+  background: rgb(255 253 246 / 40%);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -114,9 +125,8 @@ function handleDragStart(event: DragEvent) {
 }
 
 .spot.is-over {
-  border-style: solid;
+  border: 2px solid var(--color-ink);
   background: var(--color-highlight);
-  box-shadow: 0 0 0 4px rgb(255 210 63 / 50%);
   scale: 1.08 1.2;
 }
 
@@ -142,13 +152,12 @@ function handleDragStart(event: DragEvent) {
 }
 
 .token.is-droppable {
-  outline: 2px dashed #fff;
-  outline-offset: -2px;
+  outline: 2px dashed var(--color-control);
 }
 
 .token.is-selected {
-  box-shadow: 0 0 0 2px #fff;
-  outline: 3px solid var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-ink);
+  outline: 3px solid var(--color-highlight);
   outline-offset: 2px;
 }
 

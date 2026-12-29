@@ -49,6 +49,6 @@ function handleRoll() {
 
 .total {
   margin-left: 0.3rem;
-  font: 600 1.2rem/1 var(--font-display);
+  font: 500 1.2rem/1 var(--font-heading);
 }
 </style>

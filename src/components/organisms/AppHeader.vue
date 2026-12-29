@@ -18,12 +18,13 @@ import { RouterLink } from 'vue-router'
   align-items: center;
   gap: 1.5rem;
   padding: 0 1rem;
-  background: var(--color-ink);
+  background: var(--color-board);
   color: var(--color-surface);
 }
 
 .brand {
-  font: 600 1.4rem/1 var(--font-display);
+  font: 600 1.4rem/1 var(--font-heading);
+  text-transform: uppercase;
 }
 
 nav {
@@ -34,6 +35,7 @@ nav a {
   padding: 0.6rem 0.9rem;
   border-bottom: 3px solid transparent;
   color: inherit;
+  font: 500 0.98rem/1.6 var(--font-heading);
   text-decoration: none;
 }
 

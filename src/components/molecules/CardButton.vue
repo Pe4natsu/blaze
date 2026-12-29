@@ -26,6 +26,7 @@ defineProps<Props>()
   border-radius: 8px;
   background: none;
   cursor: pointer;
+  transition: translate 0.15s ease-out;
 }
 
 /* Fills the row when another card in it has a longer effect. */
@@ -35,21 +36,15 @@ defineProps<Props>()
 
 .card[draggable='true'] {
   cursor: grab;
-  transition: translate 0.15s ease-out;
-}
-
-.card[draggable='true']:hover {
-  translate: 0 -3px;
 }
 
 .card:hover {
-  outline: 2px solid var(--color-ink-soft);
-  outline-offset: 1px;
+  translate: 0 -3px;
 }
 
 .card[aria-pressed='true'] {
-  box-shadow: 0 0 0 2px #fff;
-  outline: 3px solid var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-ink);
+  outline: 3px solid var(--color-highlight);
   outline-offset: 2px;
 }
 </style>
