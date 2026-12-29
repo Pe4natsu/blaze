@@ -4,6 +4,7 @@ import { onKeyStroke } from '@vueuse/core'
 import CardLibrary from '@/components/organisms/CardLibrary.vue'
 import DicePanel from '@/components/organisms/DicePanel.vue'
 import GameTable from '@/components/organisms/GameTable.vue'
+import LogPanel from '@/components/organisms/LogPanel.vue'
 import ScoreBoard from '@/components/organisms/ScoreBoard.vue'
 import SelectionPanel from '@/components/organisms/SelectionPanel.vue'
 import TeamsPanel from '@/components/organisms/TeamsPanel.vue'
@@ -30,6 +31,7 @@ onKeyStroke('Escape', () => {
     <template #side>
       <DicePanel />
       <SelectionPanel />
+      <LogPanel />
     </template>
   </SidebarLayout>
 </template>

@@ -25,6 +25,11 @@
   /* Printed cardboard grain, laid over a flat colour. */
   --paper: url('./paper.svg');
   --radius: 7px;
+
+  /* Shared by the dice and the log, which waits for them to land. */
+  --roll-duration: 0.9s;
+  --roll-stagger: 0.08s;
+
   --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }

@@ -46,9 +46,6 @@ function handleRoll() {
 
 <style scoped>
 .result {
-  --roll-duration: 0.9s;
-  --roll-stagger: 0.08s;
-
   display: flex;
   flex-wrap: wrap;
   align-items: center;

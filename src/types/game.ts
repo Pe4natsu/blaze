@@ -41,6 +41,17 @@ export interface MatchState {
   roll: number[]
 }
 
+export interface LogEntry {
+  id: string
+  /** 0 before the match has been started. */
+  turn: number
+  /** Who acted. The name is shown before the text. */
+  player?: PlayerId
+  text: string
+  /** Only for a roll, so it can wait for the dice to land. */
+  diceCount?: number
+}
+
 export type Selection =
   | { type: 'library'; cardId: string; isDragged?: boolean }
   | { type: 'inspect'; placementId: string }

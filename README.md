@@ -42,8 +42,9 @@ The app never applies effects or compares the dice with the cards: players decid
 move cards, activate them or change the score by hand.
 Dragging a card off the table removes it.
 The dice can be rolled at any time, even before the match starts.
+The log lists every action, newest first. Starting a new match empties it, and so does its "Effacer" button.
 Filling a team at random puts the card named "Gardien" in goal and never on another bar.
-Cards and the current match are saved in the browser.
+Cards, the current match and its log are saved in the browser.
 
 ## Card file format
 
@@ -79,4 +80,5 @@ Components follow atomic design in `src/components/`:
 - Table layout and team size: `src/utils/table.ts`
 - Placement and turns: `src/stores/match.ts`
 - Dice: `src/utils/dice.ts`
+- Log texts: `src/stores/log.ts`
 - Player silhouettes: poses in `src/utils/poses.ts`, drawing in `src/utils/silhouettes.ts`

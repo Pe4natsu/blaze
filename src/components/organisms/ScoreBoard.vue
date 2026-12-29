@@ -18,7 +18,9 @@ const status = computed(() => {
 
 function handleNewMatch() {
   if (
-    window.confirm('Remettre le score et les tours à zéro ? Les deux équipes restent sur la table.')
+    window.confirm(
+      'Remettre le score, les tours et le journal à zéro ? Les deux équipes restent sur la table.',
+    )
   ) {
     matchStore.resetMatch()
   }
