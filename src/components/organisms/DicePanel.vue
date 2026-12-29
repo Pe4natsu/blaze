@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
 
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BasePanel from '@/components/atoms/BasePanel.vue'
@@ -10,33 +10,28 @@ import { sumDice } from '@/utils/dice'
 
 const matchStore = useMatchStore()
 
-// Changes the keys so the animation plays on every roll, even when the same numbers come up twice.
-// At 0 the dice come from a saved match, so they are shown without rolling.
-const rollCount = ref(0)
-
-function handleRoll() {
-  matchStore.roll()
-  rollCount.value++
-}
+// Dice rolled before this panel was opened are shown without rolling again.
+const savedRollCount = matchStore.match.rollCount
+const isNewRoll = computed(() => matchStore.match.rollCount !== savedRollCount)
 </script>
 
 <template>
   <BasePanel aria-label="Dés">
     <DiceSettingsFields v-model="matchStore.match.dice" />
-    <BaseButton variant="primary" @click="handleRoll">
+    <BaseButton variant="primary" @click="matchStore.roll">
       {{ matchStore.match.roll.length === 0 ? 'Lancer les dés' : 'Relancer les dés' }}
     </BaseButton>
     <div class="result" role="status" :style="{ '--last-die': matchStore.match.roll.length - 1 }">
       <template v-if="matchStore.match.roll.length > 0">
         <DieFace
           v-for="(die, index) in matchStore.match.roll"
-          :key="`${rollCount}-${index}`"
+          :key="`${matchStore.match.rollCount}-${index}`"
           :value="die"
           :sides="matchStore.match.dice.sides"
-          :is-rolling="rollCount > 0"
+          :is-rolling="isNewRoll"
           :style="{ '--roll-delay': `calc(var(--roll-stagger) * ${index})` }"
         />
-        <span :key="rollCount" class="total" :class="{ 'is-rolling': rollCount > 0 }">
+        <span :key="matchStore.match.rollCount" class="total" :class="{ 'is-rolling': isNewRoll }">
           Total {{ sumDice(matchStore.match.roll) }}
         </span>
       </template>

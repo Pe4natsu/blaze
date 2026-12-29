@@ -12,9 +12,10 @@ const logStore = useLogStore()
 // Entries saved earlier are shown at once, only new ones appear with an animation.
 const savedIds = new Set(logStore.entries.map((entry) => entry.id))
 
+/** Oldest first, so a match reads from top to bottom. The store keeps the newest first. */
 const turns = computed(() => {
   const groups: { turn: number; entries: LogEntry[] }[] = []
-  for (const entry of logStore.entries) {
+  for (const entry of [...logStore.entries].reverse()) {
     const last = groups.at(-1)
     if (last?.turn === entry.turn) last.entries.push(entry)
     else groups.push({ turn: entry.turn, entries: [entry] })
@@ -38,22 +39,24 @@ const turns = computed(() => {
     <p v-if="turns.length === 0" class="empty">Les actions du match s'affichent ici.</p>
     <!-- Focusable so it can be scrolled with the keyboard. -->
     <div v-else class="turns" role="region" aria-label="Actions du match" tabindex="0">
-      <section v-for="{ turn, entries } in turns" :key="turn">
-        <h3>{{ turn === 0 ? 'Préparation' : `Tour ${turn}` }}</h3>
-        <ul>
-          <li
-            v-for="entry in entries"
-            :key="entry.id"
-            :class="[
-              entry.player,
-              { 'is-new': !savedIds.has(entry.id), 'is-roll': entry.diceCount !== undefined },
-            ]"
-            :style="{ '--last-die': (entry.diceCount ?? 1) - 1 }"
-          >
-            <strong v-if="entry.player">{{ PLAYER_NAMES[entry.player] }}</strong> {{ entry.text }}
-          </li>
-        </ul>
-      </section>
+      <div class="timeline">
+        <section v-for="{ turn, entries } in turns" :key="turn">
+          <h3>{{ turn === 0 ? 'Préparation' : `Tour ${turn}` }}</h3>
+          <ul>
+            <li
+              v-for="entry in entries"
+              :key="entry.id"
+              :class="[
+                entry.player,
+                { 'is-new': !savedIds.has(entry.id), 'is-roll': entry.diceCount !== undefined },
+              ]"
+              :style="{ '--last-die': (entry.diceCount ?? 1) - 1 }"
+            >
+              <strong v-if="entry.player">{{ PLAYER_NAMES[entry.player] }}</strong> {{ entry.text }}
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
   </BasePanel>
 </template>
@@ -79,11 +82,17 @@ h3 {
   color: var(--color-ink-soft);
 }
 
+/* The reversed direction only makes scrolling start from, and stick to, the latest action. */
 .turns {
-  display: grid;
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column-reverse;
   max-height: 16rem;
   overflow-y: auto;
+}
+
+.timeline {
+  display: grid;
+  gap: 0.75rem;
 }
 
 ul {

@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+
+import { useGameRoutes } from '@/composables/useGameRoutes'
+
+const gameRoutes = useGameRoutes()
 </script>
 
 <template>
   <header class="app-header">
     <span class="brand">Blaze</span>
     <nav aria-label="Navigation principale">
-      <RouterLink :to="{ name: 'match' }">Match</RouterLink>
-      <RouterLink :to="{ name: 'cards' }">Cartes</RouterLink>
+      <RouterLink :to="{ name: 'home' }">Accueil</RouterLink>
+      <RouterLink v-if="gameRoutes.match" :to="gameRoutes.match">Match</RouterLink>
+      <RouterLink :to="gameRoutes.cards">Cartes</RouterLink>
     </nav>
   </header>
 </template>

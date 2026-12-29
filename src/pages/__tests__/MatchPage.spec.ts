@@ -44,7 +44,8 @@ test('plays a turn: place teams, roll, activate a card and score', async () => {
 
   const log = within(screen.getByRole('region', { name: 'Journal' }))
   const lines = log.getAllByRole('listitem').map((line) => line.textContent?.trim())
-  expect(lines.slice(0, 2)).toEqual(['Rouge termine son tour', 'Rouge marque un but : 1 - 0'])
+  expect(lines[0]).toBe('Rouge place Buteur (Attaque 3)')
+  expect(lines.slice(-2)).toEqual(['Rouge marque un but : 1 - 0', 'Rouge termine son tour'])
 
   await user.click(log.getByRole('button', { name: 'Effacer le journal' }))
   expect(log.queryAllByRole('listitem')).toHaveLength(0)

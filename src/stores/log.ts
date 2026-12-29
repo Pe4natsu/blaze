@@ -1,4 +1,3 @@
-import { useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 
 import type { LogEntry, PlayerId, Position } from '@/types/game'
@@ -7,15 +6,17 @@ import { BAR_NAMES, BAR_SLOTS } from '@/utils/table'
 
 import { useCardStore } from './cards'
 import { useMatchStore } from './match'
+import { useGameState } from './roomGame'
 
-const MAX_ENTRIES = 300
+/** Far more than a full match needs, and still small enough for the browser storage. */
+const MAX_ENTRIES = 5000
 
 /** Listens to the match actions, so the match store does not need to know about the log. */
 export const useLogStore = defineStore('log', () => {
   const cardStore = useCardStore()
   const matchStore = useMatchStore()
   /** Newest first. */
-  const entries = useLocalStorage<LogEntry[]>('blaze:log:v2', [])
+  const entries = useGameState('log', 'blaze:log:v2', () => [])
 
   matchStore.$onAction(({ name, args, after }) => {
     switch (name) {

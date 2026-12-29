@@ -12,7 +12,7 @@ import AppLayout from '@/components/templates/AppLayout.vue'
       <AppHeader />
     </template>
     <RouterView v-slot="{ Component, route }">
-      <ErrorBoundary :key="route.path">
+      <ErrorBoundary :key="String(route.params.roomId ?? route.path)">
         <component :is="Component" />
       </ErrorBoundary>
     </RouterView>

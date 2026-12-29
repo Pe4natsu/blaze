@@ -11,6 +11,7 @@ export function createMatch(): MatchState {
     placements: [],
     dice: { count: 2, sides: 6 },
     roll: [],
+    rollCount: 0,
   }
 }
 

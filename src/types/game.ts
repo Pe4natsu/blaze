@@ -39,6 +39,8 @@ export interface MatchState {
   placements: Placement[]
   dice: DiceSettings
   roll: number[]
+  /** Tells a new roll from the previous one, even when the same numbers come up twice. */
+  rollCount: number
 }
 
 export interface LogEntry {

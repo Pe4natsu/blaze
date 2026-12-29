@@ -1,8 +1,7 @@
-import { useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 
-import type { MatchState, Placement, PlayerId, Position, Selection } from '@/types/game'
+import type { Placement, PlayerId, Position, Selection } from '@/types/game'
 import { PLAYER_IDS } from '@/types/game'
 import { rollDice } from '@/utils/dice'
 import {
@@ -16,10 +15,11 @@ import {
 import { OUTFIELD_SIZE } from '@/utils/table'
 
 import { useCardStore } from './cards'
+import { useGameState } from './roomGame'
 
 export const useMatchStore = defineStore('match', () => {
   const cardStore = useCardStore()
-  const match = useLocalStorage<MatchState>('blaze:match:v1', createMatch)
+  const match = useGameState('match', 'blaze:match:v1', createMatch)
   const selection = ref<Selection | null>(null)
 
   const selectedPlacement = computed(() => {
@@ -154,14 +154,15 @@ export const useMatchStore = defineStore('match', () => {
   }
 
   function resetMatch() {
-    const { placements, dice } = match.value
-    match.value = { ...createMatch(), placements, dice }
+    const { placements, dice, rollCount } = match.value
+    match.value = { ...createMatch(), placements, dice, rollCount }
     resetActivations()
     selection.value = null
   }
 
   function roll() {
     match.value.roll = rollDice(match.value.dice)
+    match.value.rollCount++
   }
 
   function changeScore(player: PlayerId, delta: number) {

@@ -3,11 +3,14 @@ import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 import BaseTextarea from '@/components/atoms/BaseTextarea.vue'
 import FormField from '@/components/molecules/FormField.vue'
+import { useRoomGameStore } from '@/stores/roomGame'
 import type { Card } from '@/types/game'
 
 const emit = defineEmits<{ delete: [] }>()
 
 const card = defineModel<Card>({ required: true })
+
+const roomGame = useRoomGameStore()
 
 function update(changes: Partial<Card>) {
   card.value = { ...card.value, ...changes }
@@ -35,9 +38,11 @@ function update(changes: Partial<Card>) {
       />
     </FormField>
     <div class="footer">
-      <span class="hint"
-        >Les modifications sont enregistrées dans ce navigateur au fil de la saisie.</span
-      >
+      <span class="hint">
+        Les modifications sont
+        {{ roomGame.game ? 'partagées avec la salle' : 'enregistrées dans ce navigateur' }}
+        au fil de la saisie.
+      </span>
       <BaseButton variant="danger" @click="emit('delete')">Supprimer</BaseButton>
     </div>
   </form>
