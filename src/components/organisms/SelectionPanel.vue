@@ -27,7 +27,10 @@ function handleMove() {
 
 <template>
   <BasePanel aria-label="Carte sélectionnée">
-    <p v-if="!card" class="hint">Sélectionnez une carte sur la table pour lire son effet.</p>
+    <p v-if="!card" class="hint">
+      Sélectionnez une carte sur la table pour lire son effet. Glissez-la hors de la table pour la
+      retirer.
+    </p>
     <div v-else class="content">
       <CardFace :card="card" :player="placement?.player" :is-activated="placement?.isActivated" />
       <div v-if="matchStore.selection?.type === 'inspect' && placement" class="actions">

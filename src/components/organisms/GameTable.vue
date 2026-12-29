@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { computed, useTemplateRef } from 'vue'
 
 import TableSlot from '@/components/molecules/TableSlot.vue'
 import { useCardStore } from '@/stores/cards'
@@ -9,6 +10,7 @@ import { BAR_NAMES, BAR_SLOTS, PLAYER_NAMES, TABLE_BARS } from '@/utils/table'
 
 const cardStore = useCardStore()
 const matchStore = useMatchStore()
+const tableElement = useTemplateRef<HTMLElement>('table')
 
 const bars = computed(() =>
   TABLE_BARS.map(({ player, bar }) => ({
@@ -39,10 +41,29 @@ function handleSelect(placement: Placement | undefined) {
 function handleGrab(placement: Placement | undefined) {
   if (placement) matchStore.selection = { type: 'move', placementId: placement.id }
 }
+
+/** The dragged card, when it is over the page outside the table and may be removed. */
+function getRemovablePlacement(event: DragEvent): Placement | undefined {
+  const { selection, selectedPlacement } = matchStore
+  if (selection?.type !== 'move' || !selectedPlacement) return undefined
+  if (tableElement.value?.contains(event.target as Node)) return undefined
+  return matchStore.canRemove(selectedPlacement) ? selectedPlacement : undefined
+}
+
+useEventListener(document, 'dragover', (event) => {
+  if (getRemovablePlacement(event)) event.preventDefault()
+})
+
+useEventListener(document, 'drop', (event) => {
+  const placement = getRemovablePlacement(event)
+  if (!placement) return
+  event.preventDefault()
+  matchStore.removePlacement(placement.id)
+})
 </script>
 
 <template>
-  <section class="table" aria-label="Table">
+  <section ref="table" class="table" aria-label="Table">
     <div class="bars">
       <div
         v-for="{ player, bar, slots } in bars"

@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event'
-import { cleanup, render, screen, within } from '@testing-library/vue'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/vue'
 import { createPinia } from 'pinia'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
@@ -50,4 +50,22 @@ test('rolls the dice before the match has started', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0.99)
   await user.click(screen.getByRole('button', { name: 'Lancer les dés' }))
   expect(screen.queryByText('Total 12')).not.toBeNull()
+})
+
+test('removes a card dragged outside the table, but not one dropped elsewhere on it', async () => {
+  const user = userEvent.setup()
+  render(MatchPage, { global: { plugins: [createPinia(), router] } })
+  const library = screen.getByRole('region', { name: 'Bibliothèque de cartes' })
+  await user.click(within(library).getByRole('button', { name: /Buteur/ }))
+  await user.click(screen.getByRole('button', { name: 'Attaque Rouge, place 3 : vide' }))
+  const card = screen.getByRole('button', { name: 'Attaque Rouge, place 3 : Buteur' })
+
+  await fireEvent.dragStart(card)
+  await fireEvent.drop(screen.getByRole('region', { name: 'Table' }))
+  await fireEvent.dragEnd(card)
+  expect(card.getAttribute('aria-label')).toBe('Attaque Rouge, place 3 : Buteur')
+
+  await fireEvent.dragStart(card)
+  await fireEvent.drop(library)
+  expect(card.getAttribute('aria-label')).toBe('Attaque Rouge, place 3 : vide')
 })
